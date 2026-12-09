@@ -17,20 +17,15 @@
 from __future__ import annotations
 
 from datetime import timedelta
-from uuid import uuid4
 
-import pandas as pd
-from pytest_mock import MockerFixture
 from sqlalchemy.orm import Session
 
-from superset.commands.report.alert import AlertCommand
 from superset.commands.report.log_prune import AsyncPruneReportScheduleLogCommand
 from superset.daos.report import ReportScheduleDAO
 from superset.reports.models import (
     ReportExecutionLog,
     ReportSchedule,
     ReportScheduleType,
-    ReportScheduleValidatorType,
     ReportState,
 )
 from superset.utils import json
@@ -86,6 +81,8 @@ def _remaining_values(session: Session, report: ReportSchedule) -> list[float]:
 
 
 def test_prune_keeps_newest_rows_for_consecutive_alert(session: Session) -> None:
+    ReportSchedule.metadata.create_all(session.get_bind())  # pylint: disable=no-member
+
     report = _make_schedule(
         session,
         ReportScheduleType.ALERT,
@@ -105,6 +102,8 @@ def test_prune_keeps_newest_rows_for_consecutive_alert(session: Session) -> None
 def test_prune_keeps_previous_row_for_percent_change_single_check(
     session: Session,
 ) -> None:
+    ReportSchedule.metadata.create_all(session.get_bind())  # pylint: disable=no-member
+
     report = _make_schedule(
         session,
         ReportScheduleType.ALERT,
@@ -124,6 +123,8 @@ def test_prune_keeps_previous_row_for_percent_change_single_check(
 
 
 def test_prune_deletes_all_old_rows_for_plain_alert(session: Session) -> None:
+    ReportSchedule.metadata.create_all(session.get_bind())  # pylint: disable=no-member
+
     report = _make_schedule(
         session,
         ReportScheduleType.ALERT,
@@ -137,6 +138,8 @@ def test_prune_deletes_all_old_rows_for_plain_alert(session: Session) -> None:
 
 
 def test_prune_deletes_all_old_rows_for_report(session: Session) -> None:
+    ReportSchedule.metadata.create_all(session.get_bind())  # pylint: disable=no-member
+
     report = _make_schedule(session, ReportScheduleType.REPORT)
     _add_old_logs(session, report, count=4)
 
