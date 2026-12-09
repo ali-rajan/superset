@@ -416,15 +416,18 @@ class ReportScheduleDAO(BaseDAO[ReportSchedule]):
         return last_error_email_log if not report_from_last_email else None
 
     @staticmethod
-    def bulk_delete_logs(model: ReportSchedule, from_date: datetime) -> int | None:
-        return (
-            db.session.query(ReportExecutionLog)
-            .filter(
-                ReportExecutionLog.report_schedule == model,
-                ReportExecutionLog.end_dttm < from_date,
-            )
-            .delete(synchronize_session="fetch")
+    def bulk_delete_logs(
+        model: ReportSchedule,
+        from_date: datetime,
+        protected_ids: list[int] | None = None,
+    ) -> int | None:
+        query = db.session.query(ReportExecutionLog).filter(
+            ReportExecutionLog.report_schedule == model,
+            ReportExecutionLog.end_dttm < from_date,
         )
+        if protected_ids:
+            query = query.filter(ReportExecutionLog.id.notin_(protected_ids))
+        return query.delete(synchronize_session="fetch")
 
     @staticmethod
     def find_with_email_recipients() -> list[ReportSchedule]:
