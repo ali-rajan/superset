@@ -403,13 +403,20 @@ def test_operator_validator_requires_consecutive_matching_results(
 
 
 @pytest.mark.parametrize(
-    "current_value,previous_values,direction,threshold,expected",
+    "current_value,previous_values,direction,operator,threshold,expected",
     [
-        (120.0, [100.0], "increase", 20, True),
-        (115.0, [100.0], "increase", 20, False),
-        (75.0, [100.0], "decrease", 20, True),
-        (90.0, [100.0], "decrease", 20, False),
-        (-60.0, [-100.0], "increase", 40, True),
+        (120.0, [100.0], "increase", ">=", 20, True),
+        (120.0, [100.0], "increase", ">", 20, False),
+        (120.0, [100.0], "increase", "<=", 20, True),
+        (120.0, [100.0], "increase", "<", 20, False),
+        (120.0, [100.0], "increase", "==", 20, True),
+        (120.0, [100.0], "increase", "!=", 20, False),
+        (115.0, [100.0], "increase", ">=", 20, False),
+        (75.0, [100.0], "decrease", ">=", 20, True),
+        (90.0, [100.0], "decrease", ">=", 20, False),
+        (-60.0, [-100.0], "increase", ">=", 40, True),
+        (129.0, [100.0], "increase", ">=", 29, True),
+        (129.0, [100.0], "increase", "<", 29, False),
     ],
 )
 def test_percent_change_validator_compares_single_run(
@@ -417,6 +424,7 @@ def test_percent_change_validator_compares_single_run(
     current_value: float,
     previous_values: list[float],
     direction: str,
+    operator: str,
     threshold: float,
     expected: bool,
 ) -> None:
@@ -436,8 +444,8 @@ def test_percent_change_validator_compares_single_run(
     report_schedule_mock = mocker.Mock(
         validator_type=ReportScheduleValidatorType.OPERATOR,
         validator_config_json=(
-            '{"op": ">=", "threshold": '
-            f'{threshold}, "mode": "percent_change", '
+            f'{{"op": "{operator}", "threshold": {threshold}, '
+            '"mode": "percent_change", '
             f'"direction": "{direction}", "consecutive_checks": 1'
             "}"
         ),
