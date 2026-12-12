@@ -2898,6 +2898,7 @@ const AlertReportModal: FunctionComponent<AlertReportModalProps> = ({
                                   }
                                   min={1}
                                   max={100}
+                                  precision={0}
                                   onChange={onConsecutiveChecksChange}
                                 />
                               </div>
