@@ -886,7 +886,6 @@ def test_email_chart_report_schedule_with_cc_bcc(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -925,7 +924,6 @@ def test_email_chart_report_schedule(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -1025,7 +1023,6 @@ def test_email_chart_report_schedule_alpha_owner(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
     app.config[config_key] = original_config_value
@@ -1072,7 +1069,6 @@ def test_email_chart_report_schedule_force_screenshot(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -1109,7 +1105,6 @@ def test_email_chart_alert_schedule(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -1182,7 +1177,6 @@ def test_email_chart_report_schedule_with_csv(
         # Assert the email csv file
         smtp_images = email_mock.call_args[1]["data"]
         assert smtp_images[list(smtp_images.keys())[0]] == CSV_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -1226,7 +1220,6 @@ def test_email_chart_report_schedule_with_xlsx(
         attachment_name = list(attachments.keys())[0]
         assert attachment_name.endswith(".xlsx")
         assert attachments[attachment_name] == XLSX_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -1378,7 +1371,6 @@ def test_email_chart_report_schedule_with_text(
 </table>"""
         assert table_html in email_mock.call_args[0][2]
 
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
     # Redelivering the completed window must not send a second email.
@@ -1473,7 +1465,6 @@ def test_email_dashboard_report_schedule(
             # Assert the email inline screenshot
             smtp_images = email_mock.call_args[1]["images"]
             assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-            # Assert logs are correct
             assert_log(ReportState.SUCCESS)
             statsd_mock.assert_called_once_with("reports.email.send.ok", 1)
 
@@ -1515,7 +1506,6 @@ def test_email_dashboard_report_schedule_with_tab_anchor(
                 TEST_ID, report_schedule.id, datetime.utcnow()
             ).run()
 
-            # Assert logs are correct
             assert_log(ReportState.SUCCESS)
             statsd_mock.assert_called_once_with("reports.email.send.ok", 1)
 
@@ -1666,7 +1656,6 @@ def test_email_dashboard_report_schedule_disabled_tabs(
                 TEST_ID, report_schedule.id, datetime.utcnow()
             ).run()
 
-            # Assert logs are correct
             assert_log(ReportState.SUCCESS)
             statsd_mock.assert_called_once_with("reports.email.send.ok", 1)
 
@@ -1710,7 +1699,6 @@ def test_email_dashboard_report_schedule_force_screenshot(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -1772,7 +1760,6 @@ def test_slack_chart_report_schedule_converts_to_v2(
                 == ReportRecipientType.SLACKV2
             )
 
-            # Assert logs are correct
             assert_log(ReportState.SUCCESS)
             statsd_mock.assert_called_once_with("reports.slack.send.ok", 1)
 
@@ -1834,7 +1821,6 @@ def test_slack_chart_report_schedule_converts_to_v2_channel_with_hash(
             )
             assert report_schedule.recipients[0].type == ReportRecipientType.SLACKV2
 
-            # Assert logs are correct
             assert_log(ReportState.SUCCESS)
             statsd_mock.assert_called_once_with("reports.slack.send.ok", 1)
 
@@ -1939,7 +1925,6 @@ def test_slack_chart_report_schedule_v2(
             )
             assert slack_raw_upload_mock.call_args.kwargs["data"] == SCREENSHOT_FILE
 
-            # Assert logs are correct
             assert_log(ReportState.SUCCESS)
             assert statsd_mock.call_args_list[0] == call("reports.slack.send.ok", 1)
 
@@ -2146,7 +2131,6 @@ def test_slack_chart_report_schedule_with_text(
             ]
         )
 
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -2898,7 +2882,6 @@ def test_slack_chart_alert(
         # Assert the email inline screenshot
         smtp_images = email_mock.call_args[1]["images"]
         assert smtp_images[list(smtp_images.keys())[0]] == SCREENSHOT_FILE
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
@@ -2926,7 +2909,6 @@ def test_slack_chart_alert_no_attachment(email_mock, create_alert_email_chart):
         assert email_mock.call_args[0][0] == notification_targets[0]
         # Assert the there is no attached image
         assert email_mock.call_args[1]["images"] == {}
-        # Assert logs are correct
         assert_log(ReportState.SUCCESS)
 
 
