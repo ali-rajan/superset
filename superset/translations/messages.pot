@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Superset VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 10:12-0800\n"
+"POT-Creation-Date: 2026-12-21 11:49-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4700,6 +4700,9 @@ msgstr ""
 msgid "Compare"
 msgstr ""
 
+msgid "Compare against"
+msgstr ""
+
 msgid "Compare multiple time series charts (as sparklines) and related metrics quickly."
 msgstr ""
 
@@ -4867,6 +4870,9 @@ msgid "Connection failed, please check your connection settings."
 msgstr ""
 
 msgid "Connection looks good!"
+msgstr ""
+
+msgid "Consecutive runs"
 msgstr ""
 
 msgid "Contact the report owner for error details."
@@ -5475,10 +5481,10 @@ msgstr ""
 msgid "Dark (Carto)"
 msgstr ""
 
-msgid "Dark Cyan"
+msgid "Dark (inactive)"
 msgstr ""
 
-msgid "Dark (inactive)"
+msgid "Dark Cyan"
 msgstr ""
 
 msgid "Dark mode"
@@ -6534,6 +6540,12 @@ msgstr ""
 
 #, python-format
 msgid "Dimensions not in this semantic view: %(names)s. They may have been removed or renamed in the semantic layer. Select available dimensions or remove them."
+msgstr ""
+
+msgid "Direction"
+msgstr ""
+
+msgid "Direction is required when mode is percent_change"
 msgstr ""
 
 msgid "Directional"
@@ -8413,6 +8425,9 @@ msgid "Fixed color"
 msgstr ""
 
 msgid "Fixed point radius"
+msgstr ""
+
+msgid "Fixed value"
 msgstr ""
 
 msgid "Flow"
@@ -18907,6 +18922,9 @@ msgid "Trigger Alert If..."
 msgstr ""
 
 msgid "Trigger now"
+msgstr ""
+
+msgid "Trigger only when the comparison is met for this many runs in a row. Only successful runs are counted."
 msgstr ""
 
 msgid "Trino denied access. Check that the username and password are correct."
