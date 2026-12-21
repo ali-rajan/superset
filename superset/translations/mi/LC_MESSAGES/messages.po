@@ -26123,10 +26123,6 @@ msgid ""
 " view."
 msgstr ""
 
-#, python-format
-msgid "We have the following keys: %s"
-msgstr "Kei a mātou ēnei kī: %s"
-
 #, fuzzy
 msgid "We were unable to activate or deactivate this report."
 msgstr "Kāore i taea e mātou te whakahohe, te whakakore rānei i tēnei pūrongo."
