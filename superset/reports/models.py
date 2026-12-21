@@ -26,6 +26,7 @@ from sqlalchemy import (
     Boolean,
     Column,
     DateTime,
+    Double,
     Float,
     ForeignKey,
     Index,
@@ -505,7 +506,7 @@ class ReportExecutionLog(Model):  # pylint: disable=too-few-public-methods
     end_dttm = Column(DateTime)
 
     # (Alerts) Observed values
-    value = Column(Float)
+    value = Column(Double)
     value_row_json = Column(MediumText())
 
     state = Column(String(50), nullable=False)
